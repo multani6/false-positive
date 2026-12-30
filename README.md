@@ -9,32 +9,22 @@ A customer says she is home. Her card is busy shopping in another city.
 Some of these are scams. Some are ordinary people having an ordinary day.
 Block the wrong one and you punish an innocent customer. That is the **false positive**.
 
-**[Open your first case](https://false-positive-oges.onrender.com)** (grab 1 to 3 teammates)
+**[Open your first case](https://false-positive-oges.onrender.com)** (play with 2 to 4 people)
 
-## The twist
-Nobody sees the whole picture. Each player holds different clues, so you have to talk, argue and then vote in private.
+## How it works
+Each player holds different clues, so you have to talk, argue and then vote in private: **PASS**, **HOLD** or **CHALLENGE**. An ML model gives a risk score with reasons, but the team decides.
 
-A machine learning model gives a risk score and its reasons. It can advise you, but **it does not decide. You do.**
-
-## Your call
-| Decision | What it means |
-|---|---|
-| **PASS** | You trust it. Let the money go. |
-| **HOLD** | Not sure yet. Spend a token to buy more time and one more clue. |
-| **CHALLENGE** | Something is wrong. Stop and verify. |
-
-| Outcome | Score |
-|---|---|
-| Genuine payment passed | +100 |
-| Genuine payment challenged | -100 |
-| Fraud challenged | +150 |
-| Fraud passed | -300 |
-| Using HOLD | -25 extra |
-
-## Play it with the whole office
 Tournament mode puts many teams on the same 10 cases, with a live leaderboard for the organizer.
 
-## Under the hood
+## Choices I made
+- **Split clues:** nobody sees the whole picture, so the team has to talk.
+- **Private voting:** nobody just copies the loudest person. A tie goes to a lead who rotates each round.
+- **ML advises, humans decide:** the model helps, but never gives the final answer.
+- **Mistakes cost both ways:** passing fraud hurts, and so does challenging a genuine customer.
+- **Same cases for every team:** this keeps the tournament leaderboard fair.
+- **Plain browser frontend:** players only open a link on their phone, with nothing to install.
+
+## Tech stack
 Python, FastAPI, WebSockets, scikit-learn, SQLAlchemy, SQLite, HTML, CSS, JavaScript
 
 ## Run locally
