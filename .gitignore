@@ -1,0 +1,12 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.db
+.env
+patch*.py
+app/main_backup.py
+fix.py
+static/index_broken.html
+
+static/story_demo.html
